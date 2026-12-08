@@ -24,3 +24,7 @@ Web personal publicada con GitHub Pages.
 ## Cambiar los CV
 
 Sustituye los PDF de la carpeta `cv/` manteniendo el mismo nombre de archivo.
+
+## Al actualizar
+
+Si cambias `styles.css`, `app.js` o `proyectos.js`, sube también `index.html` con el número de `?v=` aumentado en 1, para que los visitantes no vean la versión vieja guardada en su navegador.
