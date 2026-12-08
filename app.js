@@ -175,7 +175,7 @@
   /* =====================================================================
      TERMINAL
      ===================================================================== */
-  var salida = $("#term-salida"), entrada = $("#term-in"), historial = [], hIdx = -1;
+  var salida = $("#term-salida"), entrada = $("#term-in"), historial = [], hIdx = -1, arrancada = false, arranque = Promise.resolve();
   function linea(html, cls) { var p = document.createElement("p"); if (cls) p.className = cls; p.innerHTML = html; salida.appendChild(p); salida.scrollTop = salida.scrollHeight; return p; }
   function lineas(arr, cada) {
     return new Promise(function (ok) {
@@ -191,7 +191,7 @@
         ["  <b>whoami</b>        quién soy"], ["  <b>skills</b>        tecnologías por área"],
         ["  <b>proyectos</b>     lista de proyectos  ·  <b>abrir 1</b> abre el primero"],
         ["  <b>experiencia</b>   dónde he trabajado"], ["  <b>formacion</b>     estudios y cursos"],
-        ["  <b>ping</b> [host]   prueba de conectividad"], ["  <b>contacto</b>      cómo escribirme"],
+        ["  <b>contacto</b>      cómo escribirme"], ["  <b>sudo contratar</b> para reclutadores"],
         ["  <b>cv</b>            descargar CV"], ["  <b>clear</b>         limpiar la pantalla"],
         ["Usa ↑ ↓ para el historial y Tab para autocompletar.", "mor"]
       ]);
@@ -200,8 +200,9 @@
       return lineas([
         ["Dennis Bancila", "acc"],
         ["Técnico de sistemas y redes, con especialización en IA y Big Data."],
-        ["Más de 2 años en Alphanet Security Systems, Ricoh (Inditex), HM Hospitales y NTT DATA."],
-        ["Ahora: soporte N2/N3 y migración de VPN de municipios.", "ok"],
+        ["Más de 2 años de experiencia en total como técnico de sistemas."],
+        ["Antes: NTT DATA, HM Hospitales y Ricoh (proyecto Inditex)."],
+        ["Ahora (desde ago. 2026): Alphanet Security Systems, soporte N2/N3 y migración de VPN de municipios.", "ok"],
         ["Busco: sistemas y redes, ciberseguridad junior y datos. Barcelona.", "mor"]
       ], 90);
     },
@@ -212,7 +213,7 @@
         ["[seguridad]     BitLocker, FileVault, IAM, bastionado de equipos", "acc"],
         ["[contenedores]  Docker, Docker Swarm, Kubernetes, Proxmox VE", "acc"],
         ["[automatizar]   PowerShell, Bash, Python, Ansible", "acc"],
-        ["[monitorizar]   Zabbix, TWS, IBM Mainframe", "acc"],
+        ["[monitorizar]   TWS, IBM Mainframe, alertas bajo SLAs", "acc"],
         ["[datos e IA]    Python, SQL (MySQL/MariaDB), Ollama", "acc"]
       ], 80);
     },
@@ -242,22 +243,13 @@
         ["Curso de Especialización en IA y Big Data   Institut Sa Palomera, 2025–2026", "acc"],
         ["Técnico Superior en ASIR                    Institut Sa Palomera, 2022–2024"],
         ["Técnico en SMX                              Centre d'Estudis Freta, 2016–2018"],
-        ["+ 7 cursos: CCNA, Python, MySQL, Active Directory, Windows Server, PowerShell, Docker", "mor"]
+        ["+ 7 cursos: Cisco Networking Academy (CCNA), Python, MySQL, Active Directory, Windows Server, PowerShell y Docker", "mor"]
       ], 90);
-    },
-    ping: function (arg) {
-      var host = esc(arg || "dennis.dev");
-      if (window.lanzarPing) window.lanzarPing();
-      var a = [["PING " + host + ": 56 bytes de datos", "acc"]];
-      for (var i = 0; i < 4; i++) a.push(["64 bytes desde " + host + ": icmp_seq=" + (i + 1) + " ttl=64 tiempo=" + (8 + Math.random() * 14).toFixed(1) + " ms"]);
-      a.push(["4 paquetes enviados, 4 recibidos, 0% perdidos. Conexión estable ✔", "ok"]);
-      return lineas(a, 380);
     },
     contacto: function () {
       return lineas([
         ["email     <a href='mailto:1997dbancila@gmail.com'>1997dbancila@gmail.com</a>", "acc"],
-        ["linkedin  <a href='https://www.linkedin.com/in/dennis-bancila-5a404a180' target='_blank' rel='noopener'>linkedin.com/in/dennis-bancila-5a404a180</a>", "acc"],
-        ["teléfono  <a href='tel:+34722677333'>+34 722 677 333</a>", "acc"]
+        ["linkedin  <a href='https://www.linkedin.com/in/dennis-bancila-5a404a180' target='_blank' rel='noopener'>linkedin.com/in/dennis-bancila-5a404a180</a>", "acc"]
       ], 90);
     },
     cv: function () {
@@ -284,7 +276,7 @@
 
   function ejecutar(texto) {
     var t = texto.trim(); if (!t) return Promise.resolve();
-    historial.unshift(t); hIdx = -1;
+    historial.unshift(t); hIdx = -1; arrancada = true;
     linea('<span class="prompt">dennis@portfolio:~$</span> ' + esc(t), "cmd");
     var partes = t.split(/\s+/), cmd = partes[0].toLowerCase(), arg = partes.slice(1).join(" ");
     if (cmd === "echo") return lineas([[esc(arg)]]);
@@ -294,6 +286,7 @@
   }
   $("#term-form").addEventListener("submit", function (e) { e.preventDefault(); var v = entrada.value; entrada.value = ""; ejecutar(v); });
   entrada.addEventListener("keydown", function (e) {
+    arrancada = true;
     if (e.key === "ArrowUp" && historial.length) { hIdx = Math.min(hIdx + 1, historial.length - 1); entrada.value = historial[hIdx]; e.preventDefault(); }
     else if (e.key === "ArrowDown") { hIdx = Math.max(hIdx - 1, -1); entrada.value = hIdx < 0 ? "" : historial[hIdx]; e.preventDefault(); }
     else if (e.key === "Tab") {
@@ -304,7 +297,8 @@
   $("#term").addEventListener("click", function (e) { if (e.target.tagName !== "A") entrada.focus({ preventScroll: true }); });
 
   // Escribe un comando letra a letra y lo ejecuta (atajos y demo inicial)
-  function teclear(cmd) {
+  function teclear(cmd, desdeArranque) {
+    if (!desdeArranque) { arrancada = true; return arranque.then(function () { return teclear(cmd, true); }); }
     return new Promise(function (ok) {
       if (quieto) { ejecutar(cmd).then(ok); return; }
       var i = 0; entrada.value = "";
@@ -313,16 +307,15 @@
   }
   $$("#atajos button").forEach(function (b) { b.addEventListener("click", function () { teclear(b.dataset.cmd); }); });
 
-  // Arranque de la terminal cuando aparece en pantalla
-  var arrancada = false;
+  // Arranque de la terminal cuando aparece en pantalla (si nadie ha escrito antes)
   new IntersectionObserver(function (ents, o) {
     if (!ents[0].isIntersecting || arrancada) return; arrancada = true; o.disconnect();
-    lineas([
+    arranque = lineas([
       ["Iniciando portfolio v2.0…", "mor"],
       ["[ OK ] Red de nodos conectada", "ok"], ["[ OK ] Rack en línea: redes, sistemas, contenedores, datos", "ok"],
       ["[ OK ] Proyectos cargados: " + PROYECTOS.length, "ok"],
       ["Escribe <b>help</b> o toca un atajo de abajo.", "acc"]
-    ], 260).then(function () { return teclear("whoami"); });
+    ], 260).then(function () { return teclear("whoami", true); });
   }, { threshold: .4 }).observe($("#term"));
 
   /* =====================================================================

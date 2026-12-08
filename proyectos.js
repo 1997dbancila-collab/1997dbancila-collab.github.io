@@ -37,11 +37,11 @@ const PROYECTOS = [
     estado: "terminado",
     areas: ["redes", "sistemas", "contenedores"],
     resumen:
-      "Infraestructura completa construida por partes: desde virtualizar los servidores hasta desplegar las webs, monitorizarlas, automatizarlas y llevarlas a la nube. Cada parte se apoya en la anterior.",
+      "Infraestructura completa construida por partes: desde virtualizar los servidores hasta desplegar las webs, monitorizarlas, automatizarlas y llevarlas a la nube. Mis partes: Docker (Compose, Swarm y Kubernetes), Ansible, WordPress y Power Apps.",
     detalles: [
       "Virtualización con Proxmox VE: instalación, configuración y máquinas virtuales para alojar el resto del proyecto.",
-      "Formularios web en PHP, HTML y CSS conectados a MySQL, con inicio de sesión, validación de datos y envío de contraseña aleatoria por correo.",
-      "Tienda online con WordPress (plugins, foro, copias de seguridad, limitación de intentos de acceso) y una app en Power Apps conectada a los formularios.",
+      "Formularios web en PHP, HTML y CSS conectados a MySQL, con inicio de sesión, validación de datos y envío por correo de un código de validación aleatorio.",
+      "Tienda online con WordPress (plugins, foro, copias de seguridad, limitación de intentos de acceso) y una app en Power Apps para dar de alta y gestionar profesores.",
       "Contenedores: entorno LAMP con Docker Compose, migrado a un clúster Docker Swarm con medidas de seguridad y después a Kubernetes.",
       "Monitorización con Zabbix: alertas de hardware y software por correo, scripts en Bash, dashboards personalizados e informes diarios en PDF.",
       "Automatización con Ansible: playbooks para comprobar conexiones y red y mantener los servidores actualizados.",
@@ -50,7 +50,9 @@ const PROYECTOS = [
       "AWS: despliegue del WordPress y los formularios en EC2 y RDS, y laboratorios de CloudFront, IAM, CloudWatch, balanceadores y Auto Scaling.",
     ],
     tecnologias: ["Proxmox", "Docker", "Kubernetes", "Zabbix", "Ansible", "AWS", "PHP / MySQL", "WordPress", "Home Assistant", "Cisco"],
-    enlaces: [],
+    enlaces: [
+      { texto: "Ver en GitHub", url: "https://github.com/1997dbancila-collab/proyecto-asir-entorno-web" },
+    ],
   },
   {
     titulo: "Monitorización de dispositivos de red",
