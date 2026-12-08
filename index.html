@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dennis Bancila · Técnico de Sistemas y Redes</title>
+  <meta name="description" content="Portfolio de Dennis Bancila: técnico de sistemas y redes con especialización en IA y Big Data. Proyectos, experiencia y contacto.">
+  <meta name="theme-color" content="#05060d">
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#proyectos">Saltar a los proyectos</a>
+  <div class="progreso" aria-hidden="true"><span id="progreso"></span></div>
+  <div class="foco" id="foco" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <a class="logo" href="#inicio"><span class="led" aria-hidden="true"></span>Dennis Bancila</a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+
+  <header class="hero" id="inicio">
+    <canvas id="red" aria-hidden="true"></canvas>
+    <p class="pista-ping" aria-hidden="true">Haz clic en el fondo para lanzar un ping</p>
+    <div class="hero-inner">
+      <div>
+        <p class="hola">Hola, soy</p>
+        <h1>Dennis Bancila</h1>
+        <p class="rol" aria-live="polite">
+          <span class="fijo">Técnico de sistemas y redes</span><br>
+          <span class="cambia" id="rol">con especialización en IA y Big Data</span><span class="cursor" aria-hidden="true"></span>
+        </p>
+        <p class="intro">
+          Más de 2 años en entornos corporativos: <strong>Alphanet Security Systems</strong>, <strong>Ricoh para Inditex</strong>,
+          <strong>HM Hospitales</strong> y <strong>NTT DATA</strong>. Ahora doy soporte N2/N3 a la red de cámaras y lectores
+          de matrículas de varios municipios con routers Cisco y Milesight, firewalls y túneles OpenVPN.
+        </p>
+        <p class="intro">Busco crecer en sistemas y redes, ciberseguridad junior y datos. Vivo en Barcelona.</p>
+        <nav class="actions" aria-label="Enlaces principales">
+          <a class="btn primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn" href="cv/CV-Dennis-Bancila-Sistemas.pdf" download>Descargar CV</a>
+          <a class="btn" href="https://www.linkedin.com/in/dennis-bancila-5a404a180" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <div class="cifras">
+          <div class="cifra"><b data-num="2" data-pre="+">+2</b><span>años en empresa</span></div>
+          <div class="cifra"><b data-num="5">5</b><span>entornos profesionales</span></div>
+          <div class="cifra"><b data-num="400" data-pre="+">+400</b><span>horas en el proyecto de ASIR</span></div>
+        </div>
+      </div>
+
+      <figure class="rack" aria-label="Rack con las cuatro áreas de trabajo de Dennis">
+        <div class="rack-frame">
+          <button class="unit" type="button" data-area="redes" aria-label="Ver proyectos de Redes"><span class="led" aria-hidden="true"></span>
+            <span class="unit-txt"><span class="unit-name">Redes</span><span class="unit-spec">Cisco, Milesight, OpenVPN, VLAN, L2/L3</span></span>
+            <span class="ports" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button class="unit" type="button" data-area="sistemas" aria-label="Ver proyectos de Sistemas"><span class="led" aria-hidden="true"></span>
+            <span class="unit-txt"><span class="unit-name">Sistemas</span><span class="unit-spec">Active Directory, Intune, Windows Server, Linux</span></span>
+            <span class="ports" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button class="unit" type="button" data-area="contenedores" aria-label="Ver proyectos de Contenedores"><span class="led" aria-hidden="true"></span>
+            <span class="unit-txt"><span class="unit-name">Contenedores</span><span class="unit-spec">Docker, Swarm, Kubernetes, Proxmox</span></span>
+            <span class="ports" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button class="unit" type="button" data-area="datos" aria-label="Ver proyectos de Datos e IA"><span class="led" aria-hidden="true"></span>
+            <span class="unit-txt"><span class="unit-name">Datos e IA</span><span class="unit-spec">Python, SQL, Ollama</span></span>
+            <span class="ports" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+          <div class="unit libre">Espacio libre para lo siguiente</div>
+        </div>
+        <figcaption>Pulsa una unidad para ver sus proyectos</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="cinta" aria-label="Tecnologías con las que trabajo">
+    <div class="cinta-pista" id="cinta"></div>
+  </div>
+
+  <main>
+    <section id="proyectos" aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos" class="revela">Proyectos</h2>
+      <p class="section-lead revela">Lo más reciente primero. Abre cada proyecto para ver qué hice y con qué.</p>
+      <div class="filtros" role="group" aria-label="Filtrar proyectos por área">
+        <button type="button" class="filtro activo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro" data-filtro="redes">Redes</button>
+        <button type="button" class="filtro" data-filtro="sistemas">Sistemas</button>
+        <button type="button" class="filtro" data-filtro="contenedores">Contenedores</button>
+        <button type="button" class="filtro" data-filtro="datos">Datos e IA</button>
+      </div>
+      <div id="lista-proyectos" class="projects"></div>
+      <noscript><p>Activa JavaScript para ver la lista de proyectos.</p></noscript>
+    </section>
+
+    <section id="terminal" aria-labelledby="t-term">
+      <h2 id="t-term" class="revela">Pregúntale a mi <span class="marca">terminal</span></h2>
+      <p class="section-lead revela">Escribe un comando y pulsa Enter, o toca uno de los atajos. Empieza por <code>help</code>.</p>
+      <div class="term revela" id="term">
+        <div class="term-barra"><i></i><i></i><i></i><span>dennis@portfolio: ~</span></div>
+        <div class="term-salida" id="term-salida" aria-live="polite"></div>
+        <form class="term-linea" id="term-form" autocomplete="off">
+          <label for="term-in" class="prompt">dennis@portfolio:~$</label>
+          <input id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Comando">
+        </form>
+      </div>
+      <div class="atajos" id="atajos">
+        <button type="button" data-cmd="whoami">whoami</button>
+        <button type="button" data-cmd="skills">skills</button>
+        <button type="button" data-cmd="proyectos">proyectos</button>
+        <button type="button" data-cmd="ping alphanet">ping</button>
+        <button type="button" data-cmd="contacto">contacto</button>
+        <button type="button" data-cmd="sudo contratar">sudo contratar</button>
+      </div>
+    </section>
+
+    <section id="experiencia" aria-labelledby="t-exp">
+      <h2 id="t-exp" class="revela">Experiencia</h2>
+      <p class="section-lead revela">De lo más reciente a lo más antiguo.</p>
+      <ol class="timeline">
+        <li class="revela">
+          <p class="when">ago. 2026 – hoy</p>
+          <h3>Técnico de Sistemas y Redes, soporte N2/N3</h3>
+          <p class="where">Alphanet Security Systems, Mataró</p>
+          <p>Infraestructura de cámaras y lectores de matrículas para municipios. Configuro routers, firewalls y túneles OpenVPN, y ahora estoy migrando municipios a una nueva infraestructura VPN.</p>
+        </li>
+        <li class="revela">
+          <p class="when">jun. 2025 – jun. 2026</p>
+          <h3>Técnico de Sistemas y Soporte IT, workplace</h3>
+          <p class="where">Ricoh España, proyecto Inditex, Tordera</p>
+          <p>Maquetación de equipos Windows y macOS, gestión con Intune, Orkesta y Active Directory, cifrado con BitLocker y FileVault, y soporte presencial.</p>
+        </li>
+        <li class="revela">
+          <p class="when">abr. 2025</p>
+          <h3>Técnico informático</h3>
+          <p class="where">HM Hospitales, Barcelona</p>
+          <p>Soporte a personal sanitario, incluido el sistema de imagen médica (PACS), y equipos en quirófanos y UCI.</p>
+        </li>
+        <li class="revela">
+          <p class="when">jul. 2024 – abr. 2025</p>
+          <h3>Operador de sistemas, Mainframe y Batch</h3>
+          <p class="where">NTT DATA, Barcelona</p>
+          <p>Monitorización de IBM Mainframe en producción y supervisión de procesos batch con TWS bajo SLAs.</p>
+        </li>
+        <li class="revela">
+          <p class="when">mar. 2024 – may. 2024</p>
+          <h3>Técnico de sistemas en prácticas, Erasmus+</h3>
+          <p class="where">eDynamix, Stara Zagora (Bulgaria)</p>
+          <p>Virtualización con Proxmox, una aplicación web de monitorización y bases de datos para logs.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="formacion" aria-labelledby="t-form">
+      <h2 id="t-form" class="revela">Formación</h2>
+      <p class="section-lead revela">Estudios oficiales y cursos complementarios.</p>
+      <div class="two-col">
+        <div class="panel revela">
+          <h3>Estudios</h3>
+          <ul class="plain">
+            <li><strong>Curso de Especialización en IA y Big Data</strong><span>Institut Sa Palomera, 2025–2026</span></li>
+            <li><strong>Técnico Superior en ASIR</strong><span>Institut Sa Palomera, 2022–2024</span></li>
+            <li><strong>Técnico en SMX</strong><span>Centre d'Estudis Freta, 2016–2018</span></li>
+          </ul>
+          <p class="langs">Español, catalán y rumano nativos. Inglés B2. Carné B y coche propio.</p>
+        </div>
+        <div class="panel revela">
+          <h3>Cursos</h3>
+          <ul class="plain">
+            <li><strong>CCNA Routing and Switching (89 h)</strong><span>Cisco Networking Academy, 2023</span></li>
+            <li><strong>Python (165 h)</strong><span>Microsoft Imagine Academy, 2023</span></li>
+            <li><strong>Administración de MySQL (87 h)</strong><span>Oracle Academy, 2023</span></li>
+            <li><strong>Active Directory en Windows Server 2019 (44 h)</strong><span>Microsoft Imagine Academy, 2023</span></li>
+            <li><strong>Seguridad en Windows Server 2022 (33 h)</strong><span>Microsoft Imagine Academy, 2024</span></li>
+            <li><strong>PowerShell (15 h)</strong><span>Microsoft Imagine Academy, 2024</span></li>
+            <li><strong>Docker y Docker Swarm (15 h)</strong><span>Institut Sa Palomera, 2024</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact revela" aria-labelledby="t-contacto">
+      <h2 id="t-contacto"><span class="marca">¿Hablamos?</span></h2>
+      <p>Si tienes un puesto de sistemas, redes, ciberseguridad o datos, escríbeme y te respondo.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:1997dbancila@gmail.com">Escribirme un email</a>
+        <a class="btn" href="https://www.linkedin.com/in/dennis-bancila-5a404a180" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="tel:+34722677333">+34 722 677 333</a>
+      </div>
+      <p class="cvs">CV por perfil:
+        <a href="cv/CV-Dennis-Bancila-Sistemas.pdf" download>sistemas</a>,
+        <a href="cv/CV-Dennis-Bancila-Ciberseguridad.pdf" download>ciberseguridad</a>,
+        <a href="cv/CV-Dennis-Bancila-Datos-e-IA.pdf" download>datos e IA</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>Dennis Bancila, Barcelona</footer>
+
+  <script src="proyectos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
